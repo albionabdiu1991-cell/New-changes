@@ -1,0 +1,15 @@
+name: Check Expiring Insurance
+
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+jobs:
+  check-insurance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check expiring insurance
+        run: |
+          curl -X GET https://osdnnukrgqenkzscrszk.supabase.co/functions/v1/check-expiring-insurance \
+            -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9zZG5udWtyZ3Flbmt6c2Nyc3prIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE1NjU3NzYsImV4cCI6MjA3NzE0MTc3Nn0.qoAn5dj48M0-KBX1C_EWc7YDOkIC88oadyWEmArase4"
